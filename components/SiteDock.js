@@ -49,7 +49,7 @@ export default function SiteDock({
 
   return (
     <>
-      <div className='fixed bottom-[4.65rem] right-4 z-[45] md:right-5'>
+      <div className='fixed bottom-5 right-4 z-[45] md:right-5'>
         {open && (
           <div
             className='absolute bottom-12 right-0 w-44 rounded-2xl border p-1.5 shadow-xl backdrop-blur-xl'
@@ -102,9 +102,7 @@ export default function SiteDock({
             boxShadow: 'var(--shadow-navbar)'
           }}
         >
-          <i
-            className={`fas ${open ? 'fa-xmark' : 'fa-sliders'} text-[13px]`}
-          />
+          <i className={`fas ${open ? 'fa-xmark' : 'fa-gear'} text-[13px]`} />
         </button>
       </div>
 

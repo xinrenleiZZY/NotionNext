@@ -283,7 +283,10 @@ const ArchiveList = ({ archivePosts }) => {
         const posts = archivePosts[group] || []
         let previousDay = ''
         return (
-          <section key={group} className='card-base ff-card-shadow px-4 py-5 md:px-5'>
+          <section
+            key={group}
+            className='card-base ff-card-shadow px-4 py-5 md:px-5'
+          >
             <div className='mb-3 flex items-center gap-2'>
               <span className='ff-section-title'>{group}</span>
               <span className='ff-chip'>{posts.length}</span>
@@ -341,7 +344,7 @@ const ArchiveList = ({ archivePosts }) => {
 
 const LayoutBase = props => {
   const { children, slotTop } = props
-  const { onLoading } = useGlobal()
+  const { onLoading, NOTION_CONFIG } = useGlobal()
   const router = useRouter()
   const searchModal = useRef(null)
   const isHome = router.pathname === '/'
@@ -355,6 +358,10 @@ const LayoutBase = props => {
     siteConfig('FIREFLY_WALLPAPER_OPACITY', 0.28, CONFIG)
   )
   const wallpaperBlur = Number(siteConfig('FIREFLY_WALLPAPER_BLUR', 2, CONFIG))
+  const hasSiteDock = Boolean(
+    siteConfig('THEME_SWITCH', null, NOTION_CONFIG) ||
+    siteConfig('MUSIC_PLAYER', null, NOTION_CONFIG)
+  )
 
   return (
     <div
@@ -415,7 +422,7 @@ const LayoutBase = props => {
         <Footer />
       </div>
 
-      <BackToTop />
+      {!hasSiteDock && <BackToTop />}
       <AlgoliaSearchModal cRef={searchModal} {...props} />
     </div>
   )

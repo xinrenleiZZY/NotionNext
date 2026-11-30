@@ -108,7 +108,7 @@ export default function AboutShowcase({ fallback, latestPosts = [] }) {
                 <div className='absolute -right-8 -top-10 h-36 w-36 rounded-full border border-white/20' />
                 <div className='absolute -right-1 top-3 h-24 w-24 rounded-full border border-white/15' />
               </div>
-              <div className='px-5 pb-5'>
+              <div className='relative z-10 px-5 pb-5'>
                 <LazyImage
                   src={avatar}
                   alt={user.name || ABOUT.name}

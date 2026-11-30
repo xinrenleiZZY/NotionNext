@@ -190,7 +190,6 @@ const ExternalPlugin = props => {
 
   const router = useRouter()
   const aboutPage = router.pathname === '/apps/about'
-  const constellationPage = router.pathname === '/' || aboutPage
   useEffect(() => {
     // 异步渲染谷歌广告
     if (ADSENSE_GOOGLE_ID) {
@@ -243,16 +242,14 @@ const ExternalPlugin = props => {
       <GlobalStyle />
       {ENABLE_ICON_FONT && <IconFont />}
       {MOUSE_FOLLOW && <MouseFollow />}
-      {pluginsIdle &&
-        !constellationPage &&
-        (THEME_SWITCH || MUSIC_PLAYER) && (
-          <SiteDock
-            themeEnabled={Boolean(THEME_SWITCH)}
-            musicEnabled={Boolean(
-              MUSIC_PLAYER && theme !== 'endspace' && !aboutPage
-            )}
-          />
-        )}
+      {pluginsIdle && (THEME_SWITCH || MUSIC_PLAYER) && (
+        <SiteDock
+          themeEnabled={Boolean(THEME_SWITCH)}
+          musicEnabled={Boolean(
+            MUSIC_PLAYER && theme !== 'endspace' && !aboutPage
+          )}
+        />
+      )}
       {DEBUG && <DebugPanel />}
       {ANALYTICS_ACKEE_TRACKER && <Ackee />}
       {ANALYTICS_GOOGLE_ID && <Gtag />}
@@ -263,9 +260,7 @@ const ExternalPlugin = props => {
       {SAKURA && <Sakura />}
       {STARRY_SKY && <StarrySky />}
       {/* endspace 主题自带播放器（EndspacePlayer），避免左下角双播放器重叠 */}
-      {MUSIC_PLAYER && theme !== 'endspace' && !aboutPage && (
-        <MusicPlayer />
-      )}
+      {MUSIC_PLAYER && theme !== 'endspace' && !aboutPage && <MusicPlayer />}
       {NEST && <Nest />}
       {FLUTTERINGRIBBON && <FlutteringRibbon />}
       {COMMENT_TWIKOO_COUNT_ENABLE && <TwikooCommentCounter {...props} />}
